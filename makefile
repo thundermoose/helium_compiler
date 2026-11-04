@@ -1,16 +1,17 @@
-.SILENT:
-compiler := gcc -Wall -Werror
+# .SILENT:
+compiler := gcc -Wall -Werror -std=gnu23
 
 ifndef BUILD_DIRECTORY
-BUILD_DIRECTORY=./build
+BUILD_DIRECTORY=build
 endif
 
-compiler_flags :=
-linker_flags :=
 
 source_path := ./src
 object_path := $(BUILD_DIRECTORY)/.obj
 dependency_path := $(BUILD_DIRECTORY)/.dep
+
+compiler_flags := -I$(source_path)
+linker_flags :=
 
 source_files := $(shell find $(source_path) -name '*.c')
 object_files := $(source_files:$(source_path)/%.c=$(object_path)/%.o)
@@ -22,10 +23,10 @@ all:
 	make release INCLUDE_DEP=1 BUILD_DIRECTORY=$(BUILD_DIRECTORY)
 
 debug: 
-	make debug_build INCLUDE_DEP=1 BUILD_DIRECTORY=$(BUILD_DIRECTORY)
+	make debug_build INCLUDE_DEP=1 BUILD_DIRECTORY=debug_$(BUILD_DIRECTORY)
 
 test:
-	make test_build INCLUDE_DEP=1 BUILD_DIRECTORY=$(BUILD_DIRECTORY)
+	make test_build INCLUDE_DEP=1 BUILD_DIRECTORY=test_$(BUILD_DIRECTORY)
 	
 clean:
 	rm -rf $(BUILD_DIRECTORY)
