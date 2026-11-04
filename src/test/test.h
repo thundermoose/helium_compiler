@@ -14,7 +14,7 @@ void assert_that_implementation(bool condition, const char *file, int line);
 
 #define new_test(name)                                                        \
         static void test_body_##name(void);                                   \
-        [[gnu::constructor(110)]]                                                  \
+        [[gnu::constructor(110)]]                                             \
         void register_test_##name(void) {                                     \
                 register_test(#name, __FILE__, __LINE__, test_body_##name);   \
         }                                                                     \
@@ -26,7 +26,7 @@ void assert_that_implementation(bool condition, const char *file, int line);
 #else
 
 #define new_test(name)                                                        \
-        [[gnu::unused]]                                                            \
+        [[gnu::unused]]                                                       \
         static void test_body_##name(void)
 
 #define assert_that(condition)
