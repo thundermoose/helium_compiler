@@ -9,6 +9,7 @@ endif
 source_path := ./src
 object_path := $(BUILD_DIRECTORY)/.obj
 dependency_path := $(BUILD_DIRECTORY)/.dep
+assembly_path := $(BUILD_DIRECTORY)/asm
 
 compiler_flags := -I$(source_path)
 linker_flags :=
@@ -16,11 +17,15 @@ linker_flags :=
 source_files := $(shell find $(source_path) -name '*.c')
 object_files := $(source_files:$(source_path)/%.c=$(object_path)/%.o)
 dependency_files := $(source_files:$(source_path)/%.c=$(dependency_path)/%.d)
+assembly_files := $(source_files:$(source_path)/%.c=$(assembly_path)/%.s)
 
 executable := $(BUILD_DIRECTORY)/bin/helium
 
 all: 
 	make release INCLUDE_DEP=1 BUILD_DIRECTORY=$(BUILD_DIRECTORY)
+
+asm: 
+	make assembly INCLUDE_DEP=1 BUILD_DIRECTORY=$(BUILD_DIRECTORY)
 
 debug: 
 	make debug_build INCLUDE_DEP=1 BUILD_DIRECTORY=debug_$(BUILD_DIRECTORY)
@@ -34,6 +39,9 @@ clean:
 release: compiler_flags+=-O3 -DNDEBUG -DNTEST
 release: linker_flags+=-O3
 release: $(executable)
+
+assembly: compiler_flags+=-O3 -DNDEBUG -DNTEST
+assembly: $(assembly_files)
 
 debug_build: compiler_flags+=-ggdb -DNTEST
 debug_build: linker_flags+=-ggdb
@@ -61,3 +69,6 @@ $(dependency_path)/%.d: $(source_path)/%.c
 	mkdir -p $(@D)
 	$(compiler) -o /dev/null -M -MF $@ -MT $(@:$(dependency_path)%.d=$(object_path)/%.o) $< $(compiler_flags)
 
+$(assembly_path)/%.s: $(source_path)/%.c
+	mkdir -p $(@D)
+	$(compiler) -c -S -o $@ $< $(compiler_flags)
