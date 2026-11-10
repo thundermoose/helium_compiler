@@ -8,8 +8,8 @@
 #ifndef NTEST
 
 typedef struct {
-        const char *name;
-        const char *file;
+        char *name;
+        char *file;
         size_t line;
         test_body_t body;
 } test_t;
@@ -219,6 +219,14 @@ static bool test_should_run(test_t test, test_configs_t configs) {
         return false;
 }
 
+static void free_test_list(test_list_t list) {
+	for (size_t index = 0; index < list.num_tests; index++) {
+		free(list.tests[index].name);
+		free(list.tests[index].file);
+	}
+	free(list.tests);
+}
+
 [[gnu::constructor(120)]]
 void test_runner(int num_arguments, const char **argument_list) {
         if (registered_tests.num_tests == 0) {
@@ -251,7 +259,7 @@ void test_runner(int num_arguments, const char **argument_list) {
                         }
                 }
         }
-        free(registered_tests.tests);
+        free_test_list(registered_tests);
         free(config.tests_to_run);
         if (config.run_program) {
                 return;
