@@ -56,6 +56,8 @@ void register_test(const char *name, const char *file, size_t line,
 }
 
 void assert_that_implementation(bool condition, const char *file, int line) {
+	if (condition)
+		return;
         char buffer[BUFFER_SIZE];
         snprintf(buffer, BUFFER_SIZE, "Assertion at %s:%d failed", file, line);
         if (write(test_pipe[1], buffer, BUFFER_SIZE) < 0) {

@@ -11,15 +11,3 @@ int main() {
 #endif
         printf("Dummy main\n");
 }
-
-new_test(a_test_of_the_testingsystem) {
-        printf("Testing function body\n");
-}
-
-new_test(a_test_meant_to_fail) {
-        assert_that(false);
-}
-
-new_test(a_test_to_fail_in_a_weird_way) {
-        __builtin_trap();
-}
