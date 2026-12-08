@@ -12,14 +12,17 @@ typedef enum : size_t {
         ReadyToParseBinInteger,
         ReadyToParseOctInteger,
         ReadyToParseHexInteger,
+	ReadyToParseDecimalPart,
         ParsingDecInteger,
         ParsingBinInteger,
         ParsingOctInteger,
         ParsingHexInteger,
+	ParsingDecimalPart,
         ParsingDecIntegerUnderScore,
         ParsingBinIntegerUnderScore,
         ParsingOctIntegerUnderScore,
         ParsingHexIntegerUnderScore,
+	ParsingDecimalPartUnderScore,
         ParsingDecIntegerPresision,
         ParsingDecIntegerPresision16,
         ParsingDecIntegerPresision32,
@@ -27,13 +30,19 @@ typedef enum : size_t {
         Parsed8BitInteger,
         Parsed16BitInteger,
         Parsed32BitInteger,
-        Parsed64BitInteger
+        Parsed64BitInteger,
+        Parsed8BitFloat,
+        Parsed16BitFloat,
+        Parsed32BitFloat,
+        Parsed64BitFloat,
 } parser_states_t;
-constexpr size_t NUM_PARSER_STATES = 14;
+constexpr size_t NUM_PARSER_STATES = 23;
 
 typedef struct {
         uint64_t integer_part;
         bool integer_part_overflow;
+	uint64_t decimal_part;
+	bool decimal_part_overflow;
 } accumulator_t;
 
 constexpr size_t NUM_SYMBOLS = 256;
